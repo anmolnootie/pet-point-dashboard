@@ -193,8 +193,9 @@ function buildNav(){
 function go(k){ cur=k; filt={offset:0}; buildNav(); render(); }
 function vOf(k){return VIEWS.filter(function(v){return v.k===k})[0]}
 
+var rtok=0;
 function render(){
-  var v=vOf(cur); $('title').textContent=v.t; $('sub').textContent='';
+  rtok++; var v=vOf(cur); $('title').textContent=v.t; $('sub').textContent='';
   $('body').innerHTML='<div class="empty">Loading…</div>';
   if(cur==='overview') return overview();
   list(false);
@@ -204,7 +205,9 @@ $('menu').onclick=function(){ $('nav').classList.toggle('open'); };
 
 function tile(n,l,k,hot){ return '<div class="tile'+(hot&&n>0?' hot':'')+'" data-go="'+k+'"><div class="n">'+esc(n)+'</div><div class="l">'+esc(l)+'</div></div>'; }
 function overview(){
+  var my=rtok;
   call('webOverview').then(function(o){
+    if(my!==rtok) return;
     $('sub').textContent=o.today+' · '+o.storeCount+' stores';
     var h='';
     if(o.ho){
@@ -235,13 +238,14 @@ function overview(){
     $('body').querySelectorAll('[data-go]').forEach(function(t){t.onclick=function(){go(t.getAttribute('data-go'))}});
   }).catch(showErr);
 }
-function showErr(e){ $('body').innerHTML='<div class="empty" style="color:var(--bad)">'+esc(e.message)+'</div>'; }
+function showErr(e){ if(e&&e._t!==undefined&&e._t!==rtok) return; $('body').innerHTML='<div class="empty" style="color:var(--bad)">'+esc(e.message)+'</div>'; }
 
 var rowsState=[], lastRes=null;
 function list(append){
-  var v=vOf(cur);
+  var v=vOf(cur), my=rtok;
   var p={view:cur,store:filt.store||'',from:filt.from||'',to:filt.to||'',status:filt.status||'',q:filt.q||'',offset:append?rowsState.length:0,limit:40};
   call('webView',p).then(function(r){
+    if(my!==rtok) return;
     lastRes=r; rowsState=append?rowsState.concat(r.rows):r.rows;
     if(!append) drawShell(v,r);
     drawRows(v,r);
