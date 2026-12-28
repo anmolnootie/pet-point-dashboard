@@ -8,7 +8,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 function inr(n){n=Number(n);return isFinite(n)?'₹'+n.toLocaleString('en-IN',{maximumFractionDigits:0}):''}
 function inrk(n){n=Number(n);if(!isFinite(n))return '';return n>=1e7?'₹'+(n/1e7).toFixed(2)+' Cr':n>=1e5?'₹'+(n/1e5).toFixed(2)+' L':inr(n)}
 function toast(m){var t=document.createElement('div');t.id='toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},2600)}
-var IC={home:'<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',bank:'<path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/>',receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',wallet:'<path d="M3 7h16a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2zM3 7l12-3v3M16 14h2"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4zM12 17a3.5 3.5 0 100-7 3.5 3.5 0 000 7z"/>',tool:'<path d="M14 6a4 4 0 005 5l-9 9a2.1 2.1 0 01-3-3zM14 6l3-3 4 4-3 3"/>',box:'<path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/>',pin:'<path d="M12 21s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12zM12 11.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z"/>',cal:'<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>',target:'<path d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 16a4 4 0 100-8 4 4 0 000 8z"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',refresh:'<path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',logout:'<path d="M15 4h4a1 1 0 011 1v14a1 1 0 01-1 1h-4M10 8l-4 4 4 4M6 12h10"/>',check:'<path d="M5 12l5 5 9-10"/>',users:'<path d="M16 19v-1a4 4 0 00-4-4H7a4 4 0 00-4 4v1M9.5 10a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM21 19v-1a4 4 0 00-3-3.9M16 3.2a3.5 3.5 0 010 6.6"/>'};
+var IC={bag:'<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2"/>',key:'<path d="M14 10a4 4 0 11-1.2-2.8L21 7v3h-2v2h-2v2h-3.2"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>',plus:'<path d="M12 5v14M5 12h14"/>',home:'<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',bank:'<path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/>',receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',wallet:'<path d="M3 7h16a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2zM3 7l12-3v3M16 14h2"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4zM12 17a3.5 3.5 0 100-7 3.5 3.5 0 000 7z"/>',tool:'<path d="M14 6a4 4 0 005 5l-9 9a2.1 2.1 0 01-3-3zM14 6l3-3 4 4-3 3"/>',box:'<path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/>',pin:'<path d="M12 21s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12zM12 11.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z"/>',cal:'<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>',target:'<path d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 16a4 4 0 100-8 4 4 0 000 8z"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',refresh:'<path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',logout:'<path d="M15 4h4a1 1 0 011 1v14a1 1 0 01-1 1h-4M10 8l-4 4 4 4M6 12h10"/>',check:'<path d="M5 12l5 5 9-10"/>',users:'<path d="M16 19v-1a4 4 0 00-4-4H7a4 4 0 00-4 4v1M9.5 10a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM21 19v-1a4 4 0 00-3-3.9M16 3.2a3.5 3.5 0 010 6.6"/>'};
 function ic(n,c){return '<svg class="i '+(c||'')+'" viewBox="0 0 24 24">'+(IC[n]||'')+'</svg>'}
 
 /* ---------- api ---------- */
@@ -33,14 +33,16 @@ var VIEWS=[
  {k:'drr',t:'Daily sales',i:'chart',ho:1,d:'Daily revenue report for every store',money:['Total Sale','Online','Cash','Expense','Grooming Amount','Clinic Amount','Banking','Cash In Counter','MTD Sales','Target']},
  {sec:'Stores'},
  {k:'photos',t:'Store photos',i:'camera',ho:1,d:'Daily display, counter and staff photos',cards:1},
- {k:'issues',t:'Store issues',i:'tool',ho:1,d:'Problems raised by stores',status:['Open','In Progress','Resolved','Closed']},
- {k:'supplies',t:'Store supplies',i:'box',ho:1,d:'Supply requests from stores',status:['Open','Approved','Ordered','Delivered','Rejected']},
+ {k:'issues',t:'Store issues',i:'tool',ho:1,d:'Problems raised by stores. Update the status and the store sees it.',status:['Open','Assigned','In Progress','Resolved','Closed','Rejected'],act:'upd',kind:'issue'},
+ {k:'supplies',t:'Store supplies',i:'box',ho:1,d:'Supply requests from stores. Update the status and the store sees it.',status:['Open','Approved','Ordered','Dispatched','Delivered','Rejected'],act:'upd',kind:'supply'},
+ {k:'demands',t:'Stock demands',i:'bag',ho:1,d:'Products stores asked for. Add the PO number and it turns Fulfilled when the store receives that PO.',status:['Open','Approved','PO Raised','Dispatched','Fulfilled','Rejected'],act:'upd',kind:'demand'},
  {sec:'People'},
  {k:'attendance',t:'Attendance',i:'pin',d:'Who checked in, where and when',status:['Present','Late','Half Day','Absent']},
  {k:'leave',t:'Leave requests',i:'cal',d:'Leave waiting for a decision',status:['Pending','Approved','Rejected'],act:'leave'},
  {k:'incentives',t:'Incentives',i:'target',d:'Incentive entries by store and person',money:['Amount'],status:['Pending','Approved','Rejected']},
- {k:'reviews',t:'Google reviews',i:'star',d:'Reviews staff say they earned',status:['Pending','Verified','Rejected']},
- {k:'tickets',t:'Help desk',i:'chat',d:'Questions and requests from staff',status:['Open','In Progress','Resolved','Closed'],act:'ticket'}
+ {k:'reviews',t:'Google reviews',i:'star',d:'Reviews staff say they earned. Verify them for incentives.',status:['Pending','Verified','Rejected'],act:'review'},
+ {k:'tickets',t:'Help desk',i:'chat',d:'Questions and requests from staff',status:['Open','In Progress','Resolved','Closed'],act:'ticket'},
+ {k:'people',t:'People',i:'users',d:'Add, edit or deactivate staff, and reset a password',custom:1}
 ];
 function isHO(){return me&&me.roles.some(function(r){return HO.indexOf(r)>=0})}
 function allowed(v){return !v.ho||isHO()}
@@ -64,6 +66,7 @@ function render(){
   rtok++; var v=vOf(cur); $('title').textContent=v.t; $('sub').textContent=v.d||'';
   $('body').innerHTML=skel();
   if(cur==='overview') return overview();
+  if(cur==='people') return people();
   list(false);
 }
 $('reload').innerHTML=ic('refresh')+'<span>Refresh</span>'; $('menu').innerHTML=ic('menu'); $('out').innerHTML=ic('logout');
@@ -78,7 +81,7 @@ function overview(){
   var my=rtok;
   call('webOverview').then(function(o){
     if(my!==rtok) return; OV=o;
-    var b=o.badges||{cash:(o.cashToSend||0)+(o.cashQuery||0),expenses:o.expLogged,reimb:o.reimbPending,issues:o.issuesOpen,supplies:o.suppliesOpen,leave:o.leavePending,tickets:o.ticketsOpen,reviews:o.reviewsPending}; OV.badges=b; buildNav();
+    var b=o.badges||{cash:(o.cashToSend||0)+(o.cashQuery||0),expenses:o.expLogged,reimb:o.reimbPending,issues:o.issuesOpen,supplies:o.suppliesOpen,demands:o.demandsOpen,leave:o.leavePending,tickets:o.ticketsOpen,reviews:o.reviewsPending}; OV.badges=b; buildNav();
     $('sub').textContent=o.today+' · '+o.storeCount+' stores';
     var h='';
     if(o.ho){
@@ -130,10 +133,10 @@ function drawShell(v,r){
 }
 function tag(s){
   var t=String(s||''), c='t-mut';
-  if(/^(Verified|Approved|Paid|Resolved|Closed|Present|Delivered|Done|Yes)/i.test(t)) c='t-ok';
-  else if(/^(Rejected|Query|Absent|Short)/i.test(t)) c='t-bad';
-  else if(/^(Pending|Submitted|Open|Logged|Late|Half)/i.test(t)) c='t-warn';
-  else if(/^(In Progress|Ordered)/i.test(t)) c='t-c';
+  if(/^(Verified|Approved|Paid|Resolved|Closed|Present|Delivered|Fulfilled|Done|Yes|Active)/i.test(t)) c='t-ok';
+  else if(/^(Rejected|Query|Absent|Short|Resigned|Inactive|Cancelled)/i.test(t)) c='t-bad';
+  else if(/^(Pending|Submitted|Open|Logged|Late|Half|Notice)/i.test(t)) c='t-warn';
+  else if(/^(In Progress|Ordered|Assigned|PO Raised|Dispatched)/i.test(t)) c='t-c';
   return t?'<span class="tag '+c+'">'+esc(t)+'</span>':'';
 }
 function cellHtml(v,col,val){
@@ -158,6 +161,8 @@ function actsHtml(v,idx,row){
   if(v.act==='reimb'&&st==='Approved') return '<div class="acts">'+b('Mark paid','','Paid')+'</div>';
   if(v.act==='leave'&&st==='Pending') return '<div class="acts">'+b('Approve','ok','Approved')+b('Reject','bad','Rejected')+'</div>';
   if(v.act==='ticket'&&(st==='Open'||st==='In Progress')) return '<div class="acts">'+b('Reply','ok','Resolved')+b('In progress','sec','In Progress')+'</div>';
+  if(v.act==='review'&&st==='Pending') return '<div class="acts">'+b('Verify','ok','Verified')+b('Reject','bad','Rejected')+'</div>';
+  if(v.act==='upd'&&st!=='Cancelled') return '<div class="acts">'+b('Update','sec','__upd')+'</div>';
   return '';
 }
 function drawRows(v,r){
@@ -183,7 +188,7 @@ function drawRows(v,r){
   h+='<div class="foot"><span>Showing '+rowsState.length+' of '+r.total+'</span>'+(r.total>rowsState.length?'<button class="btn sec sm" id="more">Show '+Math.min(40,r.total-rowsState.length)+' more</button>':'')+'</div>';
   host.innerHTML=h;
   if($('more')) $('more').onclick=function(){ $('more').disabled=true; list(true); };
-  host.querySelectorAll('[data-a]').forEach(function(b){ b.onclick=function(){ decide(v,rowsState[Number(b.getAttribute('data-i'))],b.getAttribute('data-a')); }; });
+  host.querySelectorAll('[data-a]').forEach(function(b){ b.onclick=function(){ var row=rowsState[Number(b.getAttribute('data-i'))], a=b.getAttribute('data-a'); if(a==='__upd') updReq(v,row); else decide(v,row,a); }; });
   lazyImages(host);
 }
 
@@ -227,9 +232,94 @@ function decide(v,row,status){
   $('rok').onclick=function(){
     var txt=$('rm').value.trim(); if(needNote&&!txt){ $('re').textContent='Please write a note.'; return; }
     $('rok').disabled=true;
-    var map={cash:['cashDecide',{id:id,status:status,remark:txt}],exp:['expDecide',{id:id,status:status,remark:txt}],reimb:['reimbDecide',{id:id,status:status,remark:txt}],leave:['attDecide',{id:id,status:status,remark:txt}],ticket:['helpReply',{id:id,status:status,reply:txt}]}[v.act];
+    var map={cash:['cashDecide',{id:id,status:status,remark:txt}],exp:['expDecide',{id:id,status:status,remark:txt}],reimb:['reimbDecide',{id:id,status:status,remark:txt}],leave:['attDecide',{id:id,status:status,remark:txt}],ticket:['helpReply',{id:id,status:status,reply:txt}],review:['reviewDecide',{id:id,status:status,remark:txt}]}[v.act];
     call(map[0],map[1]).then(function(){ m.innerHTML=''; toast('Saved'); list(false); }).catch(function(e){ $('re').textContent=e.message; $('rok').disabled=false; });
   };
+}
+
+/* ---------- updates: issues, supplies, stock demands ---------- */
+function updReq(v,row){
+  var c=lastRes.cols, ix=function(n){var i=c.indexOf(n);return i<0?'':String(row.f[i]==null?'':row.f[i])};
+  var id=ix('ID'); if(!id) return;
+  var st=ix('Status'), what=ix('Problem')||ix('Item')||ix('Product'), m=$('modal');
+  var h='<div class="ov"><div class="box"><h3>Update '+esc(id)+'</h3><div class="mut xs" style="margin:-6px 0 8px">'+esc(ix('Store'))+(what?' · '+esc(what):'')+'</div>'+
+    '<label class="l" style="margin-top:0">Status</label><select id="us">'+v.status.map(function(s){return '<option'+(s===st?' selected':'')+'>'+esc(s)+'</option>'}).join('')+'</select>';
+  if(v.kind==='issue') h+='<label class="l">Assigned to</label><input id="ua" maxlength="60" value="'+esc(ix('Assigned To'))+'" placeholder="Name of the person fixing it">';
+  if(v.kind==='demand') h+='<label class="l">PO number</label><input id="up" maxlength="40" value="'+esc(ix('PO No'))+'" placeholder="Needed for PO Raised">';
+  h+='<label class="l">Remark the store will see</label><textarea id="ur" maxlength="300" placeholder="Short and clear">'+esc(ix('Remarks')||ix('HO Remarks'))+'</textarea>'+
+    '<div class="err" id="ue"></div><div class="row" style="justify-content:flex-end;margin-top:6px;gap:8px"><button class="btn sec" id="uc">Cancel</button><button class="btn" id="uok">Save</button></div></div></div>';
+  m.innerHTML=h;
+  $('uc').onclick=function(){ m.innerHTML=''; };
+  $('uok').onclick=function(){
+    var p={kind:v.kind,id:id,status:$('us').value,remark:$('ur').value.trim()};
+    if($('ua')) p.assign=$('ua').value.trim(); if($('up')) p.po=$('up').value.trim();
+    if(p.status==='Rejected'&&!p.remark){ $('ue').textContent='Write a reason for rejecting.'; return; }
+    if(p.status==='PO Raised'&&!p.po){ $('ue').textContent='Type the PO number.'; return; }
+    $('uok').disabled=true;
+    call('reqUpdate',p).then(function(){ m.innerHTML=''; toast('Saved. The store can see it now.'); list(false); }).catch(function(e){ $('ue').textContent=e.message; $('uok').disabled=false; });
+  };
+}
+
+/* ---------- people ---------- */
+var PPL=null, pq='', pstore='', pshow='active';
+function people(){
+  var my=rtok;
+  call('peopleList').then(function(r){ if(my!==rtok) return; PPL=r; drawPeople(); }).catch(showErr);
+}
+function drawPeople(){
+  var r=PPL, sn={}; r.stores.forEach(function(s){sn[s.code]=s.name});
+  var rows=r.people.filter(function(x){
+    if(pshow==='active'&&!x.active) return false; if(pshow==='inactive'&&x.active) return false;
+    if(pstore&&x.store!==pstore) return false;
+    return !pq||(x.id+' '+x.name+' '+x.roles+' '+x.phone).toLowerCase().indexOf(pq.toLowerCase())>=0;
+  });
+  var h='<div class="card" style="padding:0;overflow:hidden"><div class="tbar"><select id="pst"><option value="">All stores</option>'+r.stores.map(function(s){return '<option value="'+esc(s.code)+'"'+(pstore===s.code?' selected':'')+'>'+esc(s.name)+'</option>'}).join('')+'</select>'+
+    '<select id="psh"><option value="active"'+(pshow==='active'?' selected':'')+'>Working</option><option value="inactive"'+(pshow==='inactive'?' selected':'')+'>Left</option><option value="all"'+(pshow==='all'?' selected':'')+'>Everyone</option></select>'+
+    '<input id="pq" placeholder="Search name, ID or phone" value="'+esc(pq)+'"><button class="btn sm" id="padd">'+ic('plus')+'Add person</button></div>';
+  h+='<div class="tw"><table><thead><tr><th>ID</th><th>Name</th><th>Position</th><th>Store</th><th>Status</th><th>Phone</th><th>Last login</th><th class="ac"></th></tr></thead><tbody>'+
+    (rows.length?rows.map(function(x){var i=r.people.indexOf(x);
+      return '<tr><td class="id">'+esc(x.id)+'</td><td class="nm">'+esc(x.name)+'</td><td>'+esc(x.pos||x.roles)+'</td><td>'+esc(sn[x.store]||x.store||'–')+'</td><td>'+tag(x.status)+'</td><td>'+esc(x.phone)+'</td><td class="mut">'+esc(x.lastLogin||'–')+'</td>'+
+        '<td class="ac"><div class="acts">'+(x.inDirectory?'<button class="btn sm sec" data-pe="'+i+'">'+ic('edit')+'Edit</button>':'')+'<button class="btn sm sec" data-pw="'+i+'">'+ic('key')+'Password</button></div></td></tr>';
+    }).join(''):'<tr><td colspan="8" class="empty">Nobody matches.</td></tr>')+'</tbody></table></div>'+
+    '<div class="foot"><span>'+rows.length+' people · changes go to the Staff Directory and reach the apps at once</span></div></div>';
+  $('body').innerHTML=h;
+  $('pst').onchange=function(){pstore=this.value;drawPeople()}; $('psh').onchange=function(){pshow=this.value;drawPeople()};
+  $('pq').oninput=function(){pq=this.value;var p=this.selectionStart;drawPeople();$('pq').focus();try{$('pq').setSelectionRange(p,p)}catch(e){}};
+  $('padd').onclick=function(){ personEdit(null); };
+  $('body').querySelectorAll('[data-pe]').forEach(function(b){b.onclick=function(){personEdit(PPL.people[+b.getAttribute('data-pe')])}});
+  $('body').querySelectorAll('[data-pw]').forEach(function(b){b.onclick=function(){pwReset(PPL.people[+b.getAttribute('data-pw')])}});
+}
+function personEdit(x){
+  var r=PPL, m=$('modal'), opt=function(list,val,lab){return list.map(function(o){var v=typeof o==='string'?o:o.code,t=typeof o==='string'?o:o.name;return '<option value="'+esc(v)+'"'+(v===val?' selected':'')+'>'+esc(t)+'</option>'}).join('')};
+  m.innerHTML='<div class="ov"><div class="box"><h3>'+(x?'Edit '+esc(x.id):'Add a person')+'</h3>'+
+    '<label class="l" style="margin-top:0">Full name</label><input id="pn" maxlength="60" value="'+esc(x?x.name:'')+'">'+
+    '<div class="row" style="gap:10px"><div style="flex:1"><label class="l">Position</label><select id="pp"><option value="">Choose</option>'+opt(r.positions,x?x.pos:'')+'</select></div>'+
+    '<div style="flex:1"><label class="l">Store</label><select id="ps"><option value="">Choose</option>'+opt(r.stores,x?x.store:'')+'</select></div></div>'+
+    '<label class="l">Status</label><select id="pt">'+opt(r.statuses,x?x.status:'Active')+'</select>'+
+    '<div class="mut xs" style="margin-top:6px">Resigned or Inactive closes their login at once. History stays.</div>'+
+    '<div class="err" id="pe"></div><div class="row" style="justify-content:flex-end;margin-top:8px;gap:8px"><button class="btn sec" id="pc">Cancel</button><button class="btn" id="pok">Save</button></div></div></div>';
+  $('pc').onclick=function(){m.innerHTML=''};
+  $('pok').onclick=function(){
+    var p={id:x?x.id:'',name:$('pn').value.trim(),pos:$('pp').value,store:$('ps').value,status:$('pt').value};
+    if(p.name.length<2){$('pe').textContent='Type the full name.';return} if(!p.pos){$('pe').textContent='Choose a position.';return} if(!p.store){$('pe').textContent='Choose a store.';return}
+    $('pok').disabled=true;
+    call('personSave',p).then(function(o){ m.innerHTML='';
+      if(o.synced===false) toast('Saved in the directory, but it could not reach the apps: '+(o.problems||[]).join('; '));
+      else toast(o.isNew?'Added as '+o.id+'. Set a password next.':'Saved');
+      people();
+    }).catch(function(e){$('pe').textContent=e.message;$('pok').disabled=false});
+  };
+}
+function pwReset(x){
+  var m=$('modal');
+  m.innerHTML='<div class="ov"><div class="box"><h3>New password for '+esc(x.name)+'</h3><div class="mut xs" style="margin:-6px 0 8px">'+esc(x.id)+' · they will be signed out everywhere</div>'+
+    '<label class="l" style="margin-top:0">Temporary password (8 or more characters)</label><input id="pw1" type="password" autocomplete="new-password" maxlength="40">'+
+    '<div class="mut xs" style="margin-top:6px">Tell them one to one, never in a group. It is saved only in coded form, so nobody can read it later.</div>'+
+    '<div class="err" id="pwe"></div><div class="row" style="justify-content:flex-end;margin-top:8px;gap:8px"><button class="btn sec" id="pwc">Cancel</button><button class="btn" id="pwok">Set password</button></div></div></div>';
+  $('pwc').onclick=function(){m.innerHTML=''};
+  $('pwok').onclick=function(){ var v=$('pw1').value; if(v.length<8){$('pwe').textContent='Use 8 or more characters.';return}
+    $('pwok').disabled=true;
+    call('passwordReset',{id:x.id,temp:v}).then(function(){ $('pw1').value=''; m.innerHTML=''; toast('Password set for '+x.name); }).catch(function(e){$('pwe').textContent=e.message;$('pwok').disabled=false}); };
 }
 
 /* ---------- login & start ---------- */
@@ -249,7 +339,7 @@ function start(){
   $('demoBox').classList.toggle('hide',!DEMO); $('ribbon').classList.toggle('hide',!DEMO);
   buildNav(); render();
 }
-var DEMO_ROLES=[['Head office','Anmol Mishra',['Head Office'],'HO1'],['CEO','Akshay Mahendru',['Owner'],'CEO1'],['HR (view only)','Riya Kapoor',['HR'],'HR1']];
+var DEMO_ROLES=[['Head office','Anmol Mishra',['Head Office'],'HO1'],['CEO','Akshay Mahendru',['Owner'],'CEO1'],['HR','Riya Kapoor',['HR'],'HR1']];
 if(DEMO){
   var s=document.createElement('script'); s.src='demo.js?v=1';
   s.onload=function(){
