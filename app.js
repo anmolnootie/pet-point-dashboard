@@ -77,6 +77,7 @@ $('menu').onclick=function(){ $('side').classList.toggle('open'); };
 $('out').onclick=logout;
 
 /* ---------- overview ---------- */
+function regDay(d){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d||''));return m?(+m[3])+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2]-1]:'–'}
 function kpi(icn,bg,fg,k,v,s,extra){ return '<div class="card kpi"><div class="k"><span class="ic" style="background:'+bg+';color:'+fg+'">'+ic(icn)+'</span>'+esc(k)+'</div><div class="v">'+v+'</div><div class="s">'+s+'</div>'+(extra||'')+'</div>' }
 function tile(n,l,k,hot,icn){ return '<div class="card tile'+(hot&&n>0?' hot':'')+'" data-go="'+k+'"><span class="ic" style="width:38px;height:38px;border-radius:11px;background:'+(hot&&n>0?'#FFF1EA':'#F1F3F6')+';color:'+(hot&&n>0?'var(--brand)':'#6B7280')+'">'+ic(icn)+'</span><div><div class="n">'+esc(n)+'</div><div class="l">'+esc(l)+'</div></div></div>'; }
 function overview(){
@@ -89,7 +90,7 @@ function overview(){
     if(o.ho){
       h+='<div class="grid g4">'+
        kpi('receipt','#FFF1EA','var(--brand)','Sales today',inrk(o.saleToday),o.storesReported+' of '+o.storeCount+' stores have reported','<div class="bar"><i style="width:'+Math.round(o.storesReported*100/Math.max(1,o.storeCount))+'%"></i></div>')+
-       kpi('chart','#E8EFFD','var(--clin)','Sales this month',inrk(o.saleMonth),o.monthTarget?Math.round(o.saleMonth*100/o.monthTarget)+'% of '+inrk(o.monthTarget)+' target':'All stores combined',o.monthTarget?'<div class="bar"><i style="width:'+Math.min(100,Math.round(o.saleMonth*100/o.monthTarget))+'%"></i></div>':'')+
+       kpi('chart','#E8EFFD','var(--clin)','Sales this month',inrk(o.regMonth!=null?o.regMonth:o.saleMonth),(o.regMonth!=null?'Register to '+regDay(o.regThrough)+' · store reports '+(inrk(o.saleMonth)||'₹0'):'')+(o.monthTarget?(o.regMonth!=null?' · ':'')+Math.round((o.regMonth!=null?o.regMonth:o.saleMonth)*100/o.monthTarget)+'% of '+inrk(o.monthTarget)+' target':(o.regMonth!=null?'':'All stores combined')),o.monthTarget?'<div class="bar"><i style="width:'+Math.min(100,Math.round((o.regMonth!=null?o.regMonth:o.saleMonth)*100/o.monthTarget))+'%"></i></div>':'')+
        kpi('bank','#E7F6EE','var(--ok)','Banked today',inrk(o.bankedToday),'Cash deposited today')+
        kpi('wallet','#F1F3F6','#6B7280','Deposited this month',inrk(o.depositedMonth),'Verified and unverified')+'</div>';
     }
