@@ -12,9 +12,11 @@ var IC={bag:'<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2"/>',key:'<path d="M14
 function ic(n,c){return '<svg class="i '+(c||'')+'" viewBox="0 0 24 24">'+(IC[n]||'')+'</svg>'}
 
 /* ---------- api ---------- */
+var FRESH=0;
 function call(action,params){
   if(DEMO) return window.PPDemo.call(action,params||{},{me:me});
-  var body=JSON.stringify(Object.assign({action:action,token:tok},params||{}));
+  var fr=(FRESH&&Date.now()-FRESH<4000)?{fresh:1}:{};
+  var body=JSON.stringify(Object.assign({action:action,token:tok},params||{},fr));
   return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body}).then(function(r){return r.json()}).then(function(j){
     if(!j.ok){ if(/^SESSION/.test(j.error||'')){ logout(); } throw new Error(String(j.error||'Something went wrong.').replace(/^SESSION: /,'')); }
     return j;
@@ -70,7 +72,7 @@ function render(){
   list(false);
 }
 $('reload').innerHTML=ic('refresh')+'<span>Refresh</span>'; $('menu').innerHTML=ic('menu'); $('out').innerHTML=ic('logout');
-$('reload').onclick=function(){ render(); };
+$('reload').onclick=function(){ FRESH=Date.now(); render(); };
 $('menu').onclick=function(){ $('side').classList.toggle('open'); };
 $('out').onclick=logout;
 
@@ -93,7 +95,7 @@ function overview(){
     }
     h+='<div class="sech">Needs your action</div><div class="tiles">';
     if(o.ho){
-      h+=tile(o.cashToSend,'Cash entries to verify','cash',1,'bank')+tile(o.cashQuery,'Cash entries with a query','cash',1,'bank')+tile(o.expLogged,'Expenses to verify','expenses',1,'receipt')+tile(o.issuesOpen,'Open store issues','issues',1,'tool')+tile(o.suppliesOpen,'Open supply requests','supplies',1,'box');
+      h+=tile(o.cashToSend,'Cash entries to verify','cash',1,'bank')+tile(o.cashQuery,'Cash entries with a query','cash',1,'bank')+tile(o.expLogged,'Expenses to verify','expenses',1,'receipt')+tile(o.issuesOpen,'Open store issues','issues',1,'tool')+tile(o.suppliesOpen,'Open supply requests','supplies',1,'box')+tile(o.demandsOpen,'Open stock demands','demands',1,'bag');
     }
     h+=tile(o.reimbPending,'Reimbursements pending · '+inr(o.reimbAmount),'reimb',1,'wallet')+tile(o.leavePending,'Leave requests pending','leave',1,'cal')+tile(o.ticketsOpen,'Help desk open','tickets',1,'chat')+tile(o.reviewsPending,'Reviews to check','reviews',1,'star');
     h+='</div>';
@@ -276,11 +278,11 @@ function drawPeople(){
   var h='<div class="card" style="padding:0;overflow:hidden"><div class="tbar"><select id="pst"><option value="">All stores</option>'+r.stores.map(function(s){return '<option value="'+esc(s.code)+'"'+(pstore===s.code?' selected':'')+'>'+esc(s.name)+'</option>'}).join('')+'</select>'+
     '<select id="psh"><option value="active"'+(pshow==='active'?' selected':'')+'>Working</option><option value="inactive"'+(pshow==='inactive'?' selected':'')+'>Left</option><option value="all"'+(pshow==='all'?' selected':'')+'>Everyone</option></select>'+
     '<input id="pq" placeholder="Search name, ID or phone" value="'+esc(pq)+'"><button class="btn sm" id="padd">'+ic('plus')+'Add person</button></div>';
-  h+='<div class="tw"><table><thead><tr><th>ID</th><th>Name</th><th>Position</th><th>Store</th><th>Status</th><th>Phone</th><th>Last login</th><th class="ac"></th></tr></thead><tbody>'+
+  h+='<div class="tw"><table class="ptab"><thead><tr><th>ID</th><th>Name</th><th>Position</th><th>Store</th><th>Status</th><th>Last login</th><th class="ac"></th></tr></thead><tbody>'+
     (rows.length?rows.map(function(x){var i=r.people.indexOf(x);
-      return '<tr><td class="id">'+esc(x.id)+'</td><td class="nm">'+esc(x.name)+'</td><td>'+esc(x.pos||x.roles)+'</td><td>'+esc(sn[x.store]||x.store||'–')+'</td><td>'+tag(x.status)+'</td><td>'+esc(x.phone)+'</td><td class="mut">'+esc(x.lastLogin||'–')+'</td>'+
-        '<td class="ac"><div class="acts">'+(x.inDirectory?'<button class="btn sm sec" data-pe="'+i+'">'+ic('edit')+'Edit</button>':'')+'<button class="btn sm sec" data-pw="'+i+'">'+ic('key')+'Password</button></div></td></tr>';
-    }).join(''):'<tr><td colspan="8" class="empty">Nobody matches.</td></tr>')+'</tbody></table></div>'+
+      return '<tr><td class="id">'+esc(x.id)+'</td><td class="nm">'+esc(x.name)+'</td><td>'+esc(x.pos||x.roles)+'</td><td>'+esc(sn[x.store]||x.store||'–')+'</td><td>'+tag(x.status)+'</td><td class="mut xs">'+esc(String(x.lastLogin||'–').slice(0,16))+'</td>'+
+        '<td class="ac"><div class="acts">'+(x.inDirectory?'<button class="btn sm sec ib" title="Edit" aria-label="Edit" data-pe="'+i+'">'+ic('edit')+'</button>':'')+'<button class="btn sm sec ib" title="Reset password" aria-label="Reset password" data-pw="'+i+'">'+ic('key')+'</button></div></td></tr>';
+    }).join(''):'<tr><td colspan="7" class="empty">Nobody matches.</td></tr>')+'</tbody></table></div>'+
     '<div class="foot"><span>'+rows.length+' people · changes go to the Staff Directory and reach the apps at once</span></div></div>';
   $('body').innerHTML=h;
   $('pst').onchange=function(){pstore=this.value;drawPeople()}; $('psh').onchange=function(){pshow=this.value;drawPeople()};
@@ -322,6 +324,30 @@ function pwReset(x){
     call('passwordReset',{id:x.id,temp:v}).then(function(){ $('pw1').value=''; m.innerHTML=''; toast('Password set for '+x.name); }).catch(function(e){$('pwe').textContent=e.message;$('pwok').disabled=false}); };
 }
 
+
+/* A reset password has to be replaced before the site opens. */
+function mustChange(tkey, done){
+  if(DEMO){ done(); return; }
+  call('pwStatus',{}).then(function(r){
+    if(!r||!r.mustChange){ done(); return; }
+    var m=$('modal');
+    m.innerHTML='<div class="ov"><div class="box" style="max-width:380px"><h3 style="margin:0 0 4px">Set your own password</h3>'+
+      '<div class="mut xs" style="margin-bottom:8px">Your password was reset. Choose a new one that only you know.</div>'+
+      '<label class="l">Temporary password</label><input id="mc0" type="password" autocomplete="current-password">'+
+      '<label class="l">New password (8 or more characters)</label><input id="mc1" type="password" autocomplete="new-password">'+
+      '<label class="l">New password again</label><input id="mc2" type="password" autocomplete="new-password">'+
+      '<div class="err" id="mce"></div><div class="row" style="justify-content:flex-end;gap:8px;margin-top:8px"><button class="btn sec" id="mcx">Sign out</button><button class="btn" id="mcok">Save password</button></div></div></div>';
+    $('mcx').onclick=function(){ m.innerHTML=''; logout(); };
+    $('mcok').onclick=function(){
+      var a=$('mc0').value,b=$('mc1').value,c=$('mc2').value; $('mce').textContent='';
+      if(b.length<8){ $('mce').textContent='Use 8 or more characters.'; return; }
+      if(b!==c){ $('mce').textContent='The two new passwords are not the same.'; return; }
+      $('mcok').disabled=true;
+      call('changePassword',{old:a,next:b}).then(function(j){ tok=j.token; sessionStorage.setItem(tkey,tok); m.innerHTML=''; done(); })
+        .catch(function(e){ $('mce').textContent=e.message; $('mcok').disabled=false; });
+    };
+  }).catch(function(){ done(); });
+}
 /* ---------- login & start ---------- */
 $('lf').onsubmit=function(ev){
   ev.preventDefault(); $('lerr').textContent=''; $('lbtn').disabled=true; $('lbtn').textContent='Signing in…';
@@ -330,7 +356,7 @@ $('lf').onsubmit=function(ev){
     if(!j.ok) throw new Error(j.error||'Could not sign in.');
     var ok=j.me.roles.some(function(r){return r==='Owner'||r==='Head Office'||r==='HR'});
     if(!ok) throw new Error('This website is for Head Office, HR and the CEO. Please use the staff app.');
-    tok=j.token; me=j.me; sessionStorage.setItem('pp_tok',tok); sessionStorage.setItem('pp_me',JSON.stringify(me)); $('pw').value=''; start();
+    tok=j.token; me=j.me; sessionStorage.setItem('pp_tok',tok); sessionStorage.setItem('pp_me',JSON.stringify(me)); $('pw').value=''; mustChange('pp_tok',start);
   }).catch(function(e){ $('lerr').textContent=e.message; }).then(function(){ $('lbtn').disabled=false; $('lbtn').textContent='Sign in'; });
 };
 function start(){
