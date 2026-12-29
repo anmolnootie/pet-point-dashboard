@@ -8,7 +8,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 function inr(n){n=Number(n);return isFinite(n)?'₹'+n.toLocaleString('en-IN',{maximumFractionDigits:0}):''}
 function inrk(n){n=Number(n);if(!isFinite(n))return '';return n>=1e7?'₹'+(n/1e7).toFixed(2)+' Cr':n>=1e5?'₹'+(n/1e5).toFixed(2)+' L':inr(n)}
 function toast(m){var t=document.createElement('div');t.id='toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},2600)}
-var IC={bag:'<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2"/>',key:'<path d="M14 10a4 4 0 11-1.2-2.8L21 7v3h-2v2h-2v2h-3.2"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>',plus:'<path d="M12 5v14M5 12h14"/>',home:'<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',bank:'<path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/>',receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',wallet:'<path d="M3 7h16a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2zM3 7l12-3v3M16 14h2"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4zM12 17a3.5 3.5 0 100-7 3.5 3.5 0 000 7z"/>',tool:'<path d="M14 6a4 4 0 005 5l-9 9a2.1 2.1 0 01-3-3zM14 6l3-3 4 4-3 3"/>',box:'<path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/>',pin:'<path d="M12 21s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12zM12 11.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z"/>',cal:'<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>',target:'<path d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 16a4 4 0 100-8 4 4 0 000 8z"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',refresh:'<path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',logout:'<path d="M15 4h4a1 1 0 011 1v14a1 1 0 01-1 1h-4M10 8l-4 4 4 4M6 12h10"/>',check:'<path d="M5 12l5 5 9-10"/>',users:'<path d="M16 19v-1a4 4 0 00-4-4H7a4 4 0 00-4 4v1M9.5 10a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM21 19v-1a4 4 0 00-3-3.9M16 3.2a3.5 3.5 0 010 6.6"/>'};
+var IC={archive:'<rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"/><path d="M10 12h4"/>',undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',bag:'<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2"/>',key:'<path d="M14 10a4 4 0 11-1.2-2.8L21 7v3h-2v2h-2v2h-3.2"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>',plus:'<path d="M12 5v14M5 12h14"/>',home:'<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',bank:'<path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/>',receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',wallet:'<path d="M3 7h16a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2zM3 7l12-3v3M16 14h2"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4zM12 17a3.5 3.5 0 100-7 3.5 3.5 0 000 7z"/>',tool:'<path d="M14 6a4 4 0 005 5l-9 9a2.1 2.1 0 01-3-3zM14 6l3-3 4 4-3 3"/>',box:'<path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/>',pin:'<path d="M12 21s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12zM12 11.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z"/>',cal:'<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>',target:'<path d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 16a4 4 0 100-8 4 4 0 000 8z"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',refresh:'<path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',logout:'<path d="M15 4h4a1 1 0 011 1v14a1 1 0 01-1 1h-4M10 8l-4 4 4 4M6 12h10"/>',check:'<path d="M5 12l5 5 9-10"/>',users:'<path d="M16 19v-1a4 4 0 00-4-4H7a4 4 0 00-4 4v1M9.5 10a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM21 19v-1a4 4 0 00-3-3.9M16 3.2a3.5 3.5 0 010 6.6"/>'};
 function ic(n,c){return '<svg class="i '+(c||'')+'" viewBox="0 0 24 24">'+(IC[n]||'')+'</svg>'}
 
 /* ---------- api ---------- */
@@ -277,12 +277,12 @@ function drawPeople(){
     return !pq||(x.id+' '+x.name+' '+x.roles+' '+x.phone).toLowerCase().indexOf(pq.toLowerCase())>=0;
   });
   var h='<div class="card" style="padding:0;overflow:hidden"><div class="tbar"><select id="pst"><option value="">All stores</option>'+r.stores.map(function(s){return '<option value="'+esc(s.code)+'"'+(pstore===s.code?' selected':'')+'>'+esc(s.name)+'</option>'}).join('')+'</select>'+
-    '<select id="psh"><option value="active"'+(pshow==='active'?' selected':'')+'>Working</option><option value="inactive"'+(pshow==='inactive'?' selected':'')+'>Left</option><option value="all"'+(pshow==='all'?' selected':'')+'>Everyone</option></select>'+
+    '<select id="psh"><option value="active"'+(pshow==='active'?' selected':'')+'>Working</option><option value="inactive"'+(pshow==='inactive'?' selected':'')+'>Archived</option><option value="all"'+(pshow==='all'?' selected':'')+'>Everyone</option></select>'+
     '<input id="pq" placeholder="Search name, ID or phone" value="'+esc(pq)+'"><button class="btn sm" id="padd">'+ic('plus')+'Add person</button></div>';
   h+='<div class="tw"><table class="ptab"><thead><tr><th>ID</th><th>Name</th><th>Position</th><th>Store</th><th>Status</th><th>Last login</th><th class="ac"></th></tr></thead><tbody>'+
     (rows.length?rows.map(function(x){var i=r.people.indexOf(x);
-      return '<tr><td class="id">'+esc(x.id)+'</td><td class="nm">'+esc(x.name)+'</td><td>'+esc(x.pos||x.roles)+'</td><td>'+esc(sn[x.store]||x.store||'–')+'</td><td>'+tag(x.status)+'</td><td class="mut xs">'+esc(String(x.lastLogin||'–').slice(0,16))+'</td>'+
-        '<td class="ac"><div class="acts">'+(x.inDirectory?'<button class="btn sm sec ib" title="Edit" aria-label="Edit" data-pe="'+i+'">'+ic('edit')+'</button>':'')+'<button class="btn sm sec ib" title="Reset password" aria-label="Reset password" data-pw="'+i+'">'+ic('key')+'</button></div></td></tr>';
+      return '<tr'+(x.active?'':' style="opacity:.6"')+'><td class="id">'+esc(x.id)+'</td><td class="nm">'+esc(x.name)+'</td><td>'+esc(x.pos||x.roles)+'</td><td>'+esc(sn[x.store]||x.store||'–')+'</td><td>'+tag(x.status)+'</td><td class="mut xs">'+esc(String(x.lastLogin||'–').slice(0,16))+'</td>'+
+        '<td class="ac"><div class="acts">'+(x.inDirectory?'<button class="btn sm sec ib" title="Edit" aria-label="Edit" data-pe="'+i+'">'+ic('edit')+'</button>'+(x.active?'<button class="btn sm sec ib" title="Remove (archive)" aria-label="Remove" data-prm="'+i+'">'+ic('archive')+'</button>':'<button class="btn sm sec ib" title="Bring back" aria-label="Bring back" data-pbk="'+i+'">'+ic('undo')+'</button>'):'')+'<button class="btn sm sec ib" title="Reset password" aria-label="Reset password" data-pw="'+i+'">'+ic('key')+'</button></div></td></tr>';
     }).join(''):'<tr><td colspan="7" class="empty">Nobody matches.</td></tr>')+'</tbody></table></div>'+
     '<div class="foot"><span>'+rows.length+' people · changes go to the Staff Directory and reach the apps at once</span></div></div>';
   $('body').innerHTML=h;
@@ -291,6 +291,26 @@ function drawPeople(){
   $('padd').onclick=function(){ personEdit(null); };
   $('body').querySelectorAll('[data-pe]').forEach(function(b){b.onclick=function(){personEdit(PPL.people[+b.getAttribute('data-pe')])}});
   $('body').querySelectorAll('[data-pw]').forEach(function(b){b.onclick=function(){pwReset(PPL.people[+b.getAttribute('data-pw')])}});
+  $('body').querySelectorAll('[data-prm]').forEach(function(b){b.onclick=function(){personArchive(PPL.people[+b.getAttribute('data-prm')],true)}});
+  $('body').querySelectorAll('[data-pbk]').forEach(function(b){b.onclick=function(){personArchive(PPL.people[+b.getAttribute('data-pbk')],false)}});
+}
+/* Remove = archive: the login closes, the ID stays theirs for good, every record is kept. Bring back reopens it. */
+function personArchive(x,off){
+  var m=$('modal');
+  m.innerHTML='<div class="ov"><div class="box" style="max-width:420px"><h3>'+(off?'Remove ':'Bring back ')+esc(x.name)+'?</h3><div class="mut xs" style="margin:-6px 0 8px">'+esc(x.id)+' · '+esc(x.pos||x.roles)+'</div>'+
+    (off?'<p class="xs" style="margin:0 0 8px">Their login closes at once and they leave rosters, attendance and incentive lists. '+esc(x.id)+' stays theirs and is never given to anyone else. Their past attendance, leave, incentives and payouts are kept under Archived.</p>'+
+      '<label class="l" style="margin-top:0">Reason</label><select id="pra"><option>Resigned</option><option>Inactive</option></select>'
+     :'<p class="xs" style="margin:0 0 8px">They can sign in again with the same ID '+esc(x.id)+' and their old password, and their old records are still there.</p>')+
+    '<div class="err" id="pre"></div><div class="row" style="justify-content:flex-end;margin-top:8px;gap:8px"><button class="btn sec" id="prc">Cancel</button><button class="btn'+(off?' bad':'')+'" id="prok">'+(off?'Remove':'Bring back')+'</button></div></div></div>';
+  $('prc').onclick=function(){m.innerHTML=''};
+  $('prok').onclick=function(){
+    $('prok').disabled=true;
+    call('personSave',{id:x.id,name:x.name,pos:x.pos,store:x.store,status:off?$('pra').value:'Active'}).then(function(o){ m.innerHTML='';
+      if(o.synced===false) toast('Saved in the directory, but it could not reach the apps: '+(o.problems||[]).join('; '));
+      else toast(off?x.name+' removed. '+x.id+' is kept under Archived.':x.name+' is back with '+x.id+'.');
+      people();
+    }).catch(function(e){$('pre').textContent=e.message;$('prok').disabled=false});
+  };
 }
 function personEdit(x){
   var r=PPL, m=$('modal'), opt=function(list,val,lab){return list.map(function(o){var v=typeof o==='string'?o:o.code,t=typeof o==='string'?o:o.name;return '<option value="'+esc(v)+'"'+(v===val?' selected':'')+'>'+esc(t)+'</option>'}).join('')};
