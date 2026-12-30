@@ -230,8 +230,9 @@ function decide(v,row,status){
   var c=lastRes.cols, id=row.f[c.indexOf('ID')]; if(!id) return;
   var needNote=(status==='Rejected'||status==='Query'||(v.act==='ticket'&&status!=='In Progress'));
   var label=v.act==='ticket'?'Reply the employee will see':'Remark (required when rejecting)';
-  var m=$('modal'); m.innerHTML='<div class="ov"><div class="box"><h3>'+esc(status)+' · '+esc(id)+'</h3><label class="l" style="margin-top:0">'+esc(label)+'</label><textarea id="rm" maxlength="600"></textarea><div class="err" id="re"></div><div class="row" style="justify-content:flex-end;margin-top:6px"><button class="btn sec" id="rc">Cancel</button><button class="btn" id="rok">Save</button></div></div></div>';
+  var m=$('modal'); m.innerHTML='<div class="ov"><div class="box"><h3>'+esc(v.act==='ticket'&&status==='Resolved'?'Reply':status)+' · '+esc(id)+'</h3>'+(v.act==='ticket'?'<div id="hth" class="hth"><div class="mut xs">Loading conversation…</div></div>':'')+'<label class="l" style="margin-top:0">'+esc(label)+'</label><textarea id="rm" maxlength="600"></textarea><div class="err" id="re"></div><div class="row" style="justify-content:flex-end;margin-top:6px"><button class="btn sec" id="rc">Cancel</button><button class="btn" id="rok">Save</button></div></div></div>';
   $('rc').onclick=function(){ m.innerHTML=''; };
+  if(v.act==='ticket') call('helpThread',{id:id}).then(function(r){ if(!$('hth')) return; $('hth').innerHTML=(r.thread||[]).map(function(x){ return '<div class="hm '+(x.who==='hq'?'hq':'st')+'"><div class="mut xs">'+esc(x.who==='hq'?'HR'+(x.name?' ('+x.name+')':''):(x.name||'Employee'))+(x.at?' · '+esc(x.at):'')+'</div>'+esc(x.text)+'</div>'; }).join('')||'<div class="mut xs">No messages.</div>'; $('hth').scrollTop=$('hth').scrollHeight; }).catch(function(e){ if($('hth')) $('hth').innerHTML='<div class="mut xs">'+esc(e.message)+'</div>'; });
   $('rok').onclick=function(){
     var txt=$('rm').value.trim(); if(needNote&&!txt){ $('re').textContent='Please write a note.'; return; }
     $('rok').disabled=true;
