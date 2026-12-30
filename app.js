@@ -32,7 +32,6 @@ var VIEWS=[
  {sec:'Money',ho:1},
  {k:'cash',t:'Cash & deposits',i:'bank',ho:1,d:'Daily cash counts and bank deposits to verify',money:['Cash Sales','Cash Expenses','Deposited','Expected Cash','Counted Cash','Difference'],status:['Submitted','Verified','Query'],act:'cash'},
  {k:'expenses',t:'Store expenses',i:'receipt',ho:1,d:'Expenses logged by stores',money:['Amount'],status:['Logged','Verified','Rejected'],act:'exp'},
- {k:'reimb',t:'Reimbursements',i:'wallet',d:'Staff claims waiting for approval or payment',money:['Amount'],status:['Pending','Approved','Paid','Rejected'],act:'reimb'},
  {k:'drr',t:'Daily sales',i:'chart',ho:1,d:'Daily revenue report for every store',money:['Total Sale','Online','Cash','Expense','Grooming Amount','Clinic Amount','Banking','Cash In Counter','MTD Sales','Target']},
  {sec:'Stores'},
  {k:'photos',t:'Store photos',i:'camera',ho:1,d:'Daily display, counter and staff photos',cards:1},
@@ -40,8 +39,6 @@ var VIEWS=[
  {k:'supplies',t:'Store supplies',i:'box',ho:1,d:'Supply requests from stores. Update the status and the store sees it.',status:['Open','Approved','Ordered','Dispatched','Delivered','Rejected'],act:'upd',kind:'supply'},
  {k:'demands',t:'Stock demands',i:'bag',ho:1,d:'Products stores asked for. Add the PO number and it turns Fulfilled when the store receives that PO.',status:['Open','Approved','PO Raised','Dispatched','Fulfilled','Rejected'],act:'upd',kind:'demand'},
  {sec:'People'},
- {k:'attendance',t:'Attendance',i:'pin',d:'Who checked in, where and when',status:['Present','Late','Half Day','Absent']},
- {k:'leave',t:'Leave requests',i:'cal',d:'Leave waiting for a decision',status:['Pending','Approved','Rejected'],act:'leave'},
  {k:'incentives',t:'Incentives',i:'target',d:'Incentive entries by store and person',money:['Amount'],status:['Pending','Approved','Rejected']},
  {k:'reviews',t:'Google reviews',i:'star',d:'Reviews staff say they earned. Verify them for incentives.',status:['Pending','Verified','Rejected'],act:'review'},
  {k:'tickets',t:'Help desk',i:'chat',d:'Questions and requests from staff',status:['Open','In Progress','Resolved','Closed'],act:'ticket'},
@@ -110,14 +107,14 @@ function overview(){
     if(o.ho){
       h+=tile(o.cashToSend,'Cash entries to verify','cash',1,'bank')+tile(o.cashQuery,'Cash entries with a query','cash',1,'bank')+tile(o.expLogged,'Expenses to verify','expenses',1,'receipt')+tile(o.issuesOpen,'Open store issues','issues',1,'tool')+tile(o.suppliesOpen,'Open supply requests','supplies',1,'box')+tile(o.demandsOpen,'Open stock demands','demands',1,'bag');
     }
-    h+=tile(o.reimbPending,'Reimbursements pending · '+inr(o.reimbAmount),'reimb',1,'wallet')+tile(o.leavePending,'Leave requests pending','leave',1,'cal')+tile(o.ticketsOpen,'Help desk open','tickets',1,'chat')+tile(o.reviewsPending,'Reviews to check','reviews',1,'star');
+    h+=tile(o.ticketsOpen,'Help desk open','tickets',1,'chat')+tile(o.reviewsPending,'Reviews to check','reviews',1,'star');
     h+='</div>';
     if(o.ho&&o.stores&&o.stores.length){
       h+='<div class="sech">Stores today</div><div class="card" style="padding:0"><div class="tw" style="max-height:none"><table><thead><tr><th>Store</th><th class="num">Sales today</th><th class="num">This month</th><th>Against target</th><th>Cash banking</th><th class="num">Open issues</th><th>Checked in</th></tr></thead><tbody>'+
         o.stores.map(function(s){var pc=s.target?Math.round(s.mtd*100/s.exp):0,cls=pc>=95?'t-ok':pc>=80?'t-warn':'t-bad';
           return '<tr class="go" data-store="'+esc(s.code)+'"><td class="nm">'+esc(s.name)+'</td><td class="num">'+(s.reported?inr(s.today):'<span class="tag t-warn">Pending</span>')+'</td><td class="num">'+inrk(s.mtd)+'</td><td><div class="pb"><div class="bar'+(pc>=95?' g':'')+'"><i style="width:'+Math.min(100,pc)+'%"></i></div><span>'+pc+'%</span></div></td><td>'+(s.banked?'<span class="tag t-ok">Banked</span>':'<span class="tag t-mut">Not yet</span>')+'</td><td class="num">'+(s.issues?'<span class="tag t-warn">'+s.issues+'</span>':'<span class="mut">0</span>')+'</td><td>'+s.present+' of '+s.staff+'</td></tr>'}).join('')+'</tbody></table></div></div>';
     }
-    h+='<div class="sech">Today</div><div class="tiles">'+(o.ho?tile(o.photoSets,'Photo sets today','photos',0,'camera'):'')+tile(o.presentToday,'Staff checked in today','attendance',0,'pin')+'</div>';
+    if(o.ho) h+='<div class="sech">Today</div><div class="tiles">'+tile(o.photoSets,'Photo sets today','photos',0,'camera')+'</div>';
     $('body').innerHTML=h;
     $('body').querySelectorAll('[data-go]').forEach(function(t){t.onclick=function(){go(t.getAttribute('data-go'))}});
     $('body').querySelectorAll('tr[data-store]').forEach(function(t){t.onclick=function(){cur='drr';filt={store:t.getAttribute('data-store'),offset:0};buildNav();render()}});
