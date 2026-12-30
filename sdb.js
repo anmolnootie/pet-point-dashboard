@@ -29,7 +29,7 @@ var CSS='.sd{--sd-tot:#E8431F;--sd-food:#F58A20;--sd-noo:#0F8A55;--sd-gr:#0E9384
 '.sd .sd-box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}'+
 '.sd svg text{font-size:9px;fill:var(--faint)}.sd .sd-leg{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--mut);margin-top:4px}'+
 '.sd .sd-day{font-size:12px;color:var(--ink2);margin-top:6px;min-height:18px}.sd .sd-day b{color:var(--ink)}'+
-'.sd .sd-mix{display:flex;gap:12px;align-items:center}.sd .sd-mix table{flex:1;font-size:12px;border-collapse:collapse}.sd .sd-mix td{padding:5px 0;border-bottom:1px solid var(--line2)}.sd .sd-mix td.n{text-align:right;font-variant-numeric:tabular-nums}'+
+'.sd .sd-mix{display:flex;gap:12px;align-items:center}.sd .sd-mix table{flex:1;font-size:12px;border-collapse:collapse}.sd .sd-mix td{padding:5px 0;border-bottom:1px solid var(--line2);text-align:left}.sd .sd-mix td.n{text-align:right;font-variant-numeric:tabular-nums}'+
 '.sd .sd-dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:-1px}'+
 '.sd .sd-tw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px}.sd table.sd-t{width:100%;border-collapse:collapse;font-size:12.5px;min-width:560px}'+
 '.sd table.sd-t th{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);font-weight:650;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}'+
