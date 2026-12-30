@@ -28,6 +28,7 @@ function logout(){ tok=''; me=null; sessionStorage.clear(); $('app').classList.a
 var HO=['Owner','Head Office'];
 var VIEWS=[
  {k:'overview',t:'Overview',i:'home',d:'How every store is doing today'},
+ {k:'sales',t:'Sales dashboard',i:'chart',ho:1,d:'Sales against target for every store, from the billing register'},
  {sec:'Money',ho:1},
  {k:'cash',t:'Cash & deposits',i:'bank',ho:1,d:'Daily cash counts and bank deposits to verify',money:['Cash Sales','Cash Expenses','Deposited','Expected Cash','Counted Cash','Difference'],status:['Submitted','Verified','Query'],act:'cash'},
  {k:'expenses',t:'Store expenses',i:'receipt',ho:1,d:'Expenses logged by stores',money:['Amount'],status:['Logged','Verified','Rejected'],act:'exp'},
@@ -68,6 +69,7 @@ function render(){
   rtok++; var v=vOf(cur); $('title').textContent=v.t; $('sub').textContent=v.d||'';
   $('body').innerHTML=skel();
   if(cur==='overview') return overview();
+  if(cur==='sales') return salesPage();
   if(cur==='people') return people();
   list(false);
 }
@@ -76,6 +78,16 @@ $('reload').onclick=function(){ FRESH=Date.now(); render(); };
 $('menu').onclick=function(){ $('side').classList.toggle('open'); };
 $('out').onclick=logout;
 
+/* ---------- sales dashboard ---------- */
+var SDM='', sdApi=null;
+function salesPage(){
+  var my=rtok;
+  call('salesDash',{month:SDM}).then(function(r){
+    if(my!==rtok) return;
+    $('body').innerHTML='<div class="card" style="padding:14px"><div id="sdbx"></div></div>';
+    sdApi=SDB.mount($('sdbx'),r,{ho:true,store:'ALL',onMonth:function(ym){SDM=ym;var m2=rtok;call('salesDash',{month:ym}).then(function(x){if(m2===rtok&&$('sdbx'))sdApi.set(x)}).catch(showErr)}});
+  }).catch(showErr);
+}
 /* ---------- overview ---------- */
 function regDay(d){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d||''));return m?(+m[3])+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2]-1]:'–'}
 function kpi(icn,bg,fg,k,v,s,extra){ return '<div class="card kpi"><div class="k"><span class="ic" style="background:'+bg+';color:'+fg+'">'+ic(icn)+'</span>'+esc(k)+'</div><div class="v">'+v+'</div><div class="s">'+s+'</div>'+(extra||'')+'</div>' }
